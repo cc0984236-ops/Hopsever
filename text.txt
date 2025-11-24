@@ -1,0 +1,89 @@
+--// MENU NHẬP KEY RKEN
+-- Config
+local CorrectKey = "HopseverRken"
+local ScriptURL = "https://raw.githubusercontent.com/xSync-gg/VisionX/refs/heads/main/Server_Finder.lua"
+local GetKeyLink = "https://link4m.com/Pi6Afxro"
+local DiscordLink = "https://discord.gg/YqcWXKqwR"
+
+--// GUI
+local plr = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", plr:WaitForChild("PlayerGui"))
+gui.ResetOnSpawn = false
+
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 280, 0, 160)
+frame.Position = UDim2.new(0.5, -140, 0.5, -80)
+frame.BackgroundColor3 = Color3.fromRGB(20,20,20)
+frame.BorderSizePixel = 2
+frame.Active = true
+frame.Draggable = true
+
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1,0,0,28)
+title.Text = " RKEN KEY SYSTEM "
+title.BackgroundColor3 = Color3.fromRGB(30,30,30)
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 14
+
+local keybox = Instance.new("TextBox", frame)
+keybox.PlaceholderText = "Enter Key..."
+keybox.Size = UDim2.new(1, -20, 0, 28)
+keybox.Position = UDim2.new(0,10,0,40)
+keybox.BackgroundColor3 = Color3.fromRGB(25,25,25)
+keybox.TextColor3 = Color3.fromRGB(255,255,255)
+keybox.Font = Enum.Font.Gotham
+keybox.TextSize = 12
+
+local check = Instance.new("TextButton", frame)
+check.Size = UDim2.new(1, -20, 0, 28)
+check.Position = UDim2.new(0,10,0,75)
+check.BackgroundColor3 = Color3.fromRGB(40,40,40)
+check.Text = "Confirm Key"
+check.TextColor3 = Color3.fromRGB(255,255,255)
+check.Font = Enum.Font.Gotham
+check.TextSize = 12
+
+local getkey = Instance.new("TextButton", frame)
+getkey.Size = UDim2.new(0.48, -15, 0, 28)
+getkey.Position = UDim2.new(0,10,0,115)
+getkey.BackgroundColor3 = Color3.fromRGB(35,35,35)
+getkey.Text = "Get Key"
+getkey.TextColor3 = Color3.fromRGB(255,255,255)
+getkey.Font = Enum.Font.Gotham
+getkey.TextSize = 12
+
+local discord = Instance.new("TextButton", frame)
+discord.Size = UDim2.new(0.48, -15, 0, 28)
+discord.Position = UDim2.new(0.52,5,0,115)
+discord.BackgroundColor3 = Color3.fromRGB(35,35,35)
+discord.Text = "Discord"
+discord.TextColor3 = Color3.fromRGB(255,255,255)
+discord.Font = Enum.Font.Gotham
+discord.TextSize = 12
+
+-- Copy link function
+local function copy(text)
+    setclipboard(text)
+end
+
+-- Buttons
+getkey.MouseButton1Click:Connect(function()
+    copy(GetKeyLink)
+end)
+
+discord.MouseButton1Click:Connect(function()
+    copy(DiscordLink)
+end)
+
+check.MouseButton1Click:Connect(function()
+    if keybox.Text == CorrectKey then
+        frame:Destroy()
+        loadstring(game:HttpGet(ScriptURL))()
+    else
+        keybox.Text = "Sai key!"
+        keybox.TextColor3 = Color3.fromRGB(255,60,60)
+        task.wait(1)
+        keybox.TextColor3 = Color3.fromRGB(255,255,255)
+    end
+end)
